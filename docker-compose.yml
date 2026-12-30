@@ -2,13 +2,18 @@ services:
   lab:
     build: .
     ports:
-      - "8888:8888"   # JupyterLab
-      - "4040:4040"   # Spark UI
+      - "8888:8888"
+      - "4040:4040"
     volumes:
       - .:/app
     environment:
       - MLFLOW_TRACKING_URI=http://mlflow:5000
-    command: jupyter lab --ip=0.0.0.0 --no-browser --allow-root --IdentityProvider.token=''
+    command: >
+      jupyter lab
+      --ip=0.0.0.0
+      --no-browser
+      --allow-root
+      --ServerApp.token=olist-dev-2026
 
   mlflow:
     build: .
